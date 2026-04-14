@@ -1,0 +1,28 @@
+[workspace]
+name = "trace-bioutils"
+version = "0.1.0"
+description = "Personal bioinformatics utility library"
+channels = ["conda-forge", "bioconda"]
+platforms = ["linux-64", "osx-arm64"]
+
+[dependencies]
+python = ">=3.13,<3.14"
+
+[feature.dev.dependencies]
+ruff = ">=0.15"
+mypy = ">=1.20"
+pytest = ">=9.0"
+pytest-cov = ">=6.0"
+
+[pypi-dependencies]
+trace-bioutils = { path = ".", editable = true }
+
+[tasks]
+test     = { cmd = "pytest tests/ -v",           description = "Run test suite" }
+lint     = { cmd = "ruff check src/ tests/",     description = "Lint with ruff" }
+format   = { cmd = "ruff format src/ tests/",    description = "Format with ruff" }
+typecheck = { cmd = "mypy src/",                 description = "Type check with mypy" }
+check    = { depends-on = ["lint", "typecheck", "test"], description = "Run all checks" }
+
+[environments]
+default = { features = ["dev"], solve-group = "default" }
